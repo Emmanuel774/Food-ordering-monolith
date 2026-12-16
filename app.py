@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import sqlite3
 from pathlib import Path
@@ -7,7 +8,10 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "food_ordering.db"
 
 app = Flask(__name__)
-app.secret_key = "classroom-demo-secret-key"  # Change this for real deployments.
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "local-development-only"
+)  # Change this for real deployments.
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
